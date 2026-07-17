@@ -1,0 +1,13 @@
+# Qdrant 向量数据库 — 可选，仅 RAG_BACKEND=qdrant 时需要
+# 启动: docker compose up -d qdrant
+# 停止: docker compose down
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./app/sessions/qdrant:/qdrant/storage
+    restart: unless-stopped
